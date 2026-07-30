@@ -1,0 +1,566 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ========================================
+   THEME TOKENS — 지원이 (Jiwon-2) DEFAULT
+   Bright Ice: calm ice-blue / white / cool-gray
+   ======================================== */
+
+:root,
+.theme-jiwon-2 {
+  /* Surface System */
+  --color-app-bg: #eef2f7;
+  --color-shell-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-nested: #f8fafb;
+  --color-surface-interactive: #f4f7fa;
+  --color-surface-hover: #f0f4f8;
+  --color-surface-selected: #edf2fc;
+  --color-surface-glass: rgba(255, 255, 255, 0.72);
+
+  /* Border System */
+  --color-border-base: #e1e7ef;
+  --color-border-soft: #edf0f5;
+  --color-border-active: #bdd0ea;
+  --color-border-card: #e8ecf2;
+
+  /* Text System */
+  --color-text-primary: #1a2332;
+  --color-text-secondary: #4a5568;
+  --color-text-tertiary: #8896a8;
+  --color-text-muted: #b0bac6;
+  --color-text-inverse: #ffffff;
+
+  /* Icon System */
+  --color-icon-default: #64748b;
+  --color-icon-muted: #94a3b8;
+  --color-icon-active: #2563eb;
+
+  /* Primary Action Spectrum (cyan-to-blue) */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-active: #1e40af;
+  --color-primary-light: #eff6ff;
+  --color-primary-subtle: #dbeafe;
+  --color-primary-ring: rgba(37, 99, 235, 0.25);
+
+  /* Accent (warm — sparing use) */
+  --color-accent: #f59e0b;
+  --color-accent-light: #fffbeb;
+
+  /* Semantic */
+  --color-success: #059669;
+  --color-success-light: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-light: #fffbeb;
+  --color-error: #dc2626;
+  --color-error-light: #fef2f2;
+  --color-info: #0284c7;
+  --color-info-light: #f0f9ff;
+
+  /* Sidebar (Jiwon-2: refined dark navy) */
+  --color-sidebar-bg: #0f172a;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.04);
+  --color-sidebar-active: rgba(255, 255, 255, 0.08);
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-accent: #3b82f6;
+  --color-sidebar-border: rgba(255, 255, 255, 0.06);
+
+  /* Header */
+  --color-header-bg: rgba(255, 255, 255, 0.82);
+  --color-header-border: #e8ecf2;
+
+  /* Depth System */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 8px 24px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.03);
+  --shadow-xl: 0 20px 48px -8px rgba(0, 0, 0, 0.1), 0 8px 16px -4px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.03), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  --shadow-card-hover: 0 4px 16px -3px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --shadow-float: 0 12px 32px -4px rgba(0, 0, 0, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  /* Radius System */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  /* Toast */
+  --toast-bg: #fff;
+  --toast-color: #1a2332;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
+  --gradient-surface: linear-gradient(180deg, #f5f7fa 0%, #eef2f7 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  --gradient-hero-light: linear-gradient(135deg, rgba(219,234,254,0.3) 0%, rgba(191,219,254,0.1) 100%);
+
+  /* Chart */
+  --chart-grid: #f1f5f9;
+  --chart-text: #94a3b8;
+}
+
+/* ========================================
+   THEME — 지원삼 (Jiwon-3) DARK
+   Dark inverse of Jiwon-2
+   ======================================== */
+
+.theme-jiwon-3 {
+  --color-app-bg: #0a0f1c;
+  --color-shell-bg: #0e1525;
+  --color-surface: #131b2e;
+  --color-surface-elevated: #182234;
+  --color-surface-nested: #111827;
+  --color-surface-interactive: #1a2436;
+  --color-surface-hover: #1e293b;
+  --color-surface-selected: #1a2744;
+  --color-surface-glass: rgba(19, 27, 46, 0.82);
+
+  --color-border-base: #1e293b;
+  --color-border-soft: #172033;
+  --color-border-active: #2d4a7a;
+  --color-border-card: #1c2640;
+
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-text-muted: #475569;
+  --color-text-inverse: #0f172a;
+
+  --color-icon-default: #94a3b8;
+  --color-icon-muted: #64748b;
+  --color-icon-active: #60a5fa;
+
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-active: #2563eb;
+  --color-primary-light: rgba(37, 99, 235, 0.12);
+  --color-primary-subtle: rgba(37, 99, 235, 0.08);
+  --color-primary-ring: rgba(59, 130, 246, 0.3);
+
+  --color-accent: #fbbf24;
+  --color-accent-light: rgba(251, 191, 36, 0.1);
+
+  --color-success: #34d399;
+  --color-success-light: rgba(52, 211, 153, 0.1);
+  --color-warning: #fbbf24;
+  --color-warning-light: rgba(251, 191, 36, 0.1);
+  --color-error: #f87171;
+  --color-error-light: rgba(248, 113, 113, 0.1);
+  --color-info: #38bdf8;
+  --color-info-light: rgba(56, 189, 248, 0.1);
+
+  --color-sidebar-bg: #080d1a;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.04);
+  --color-sidebar-active: rgba(255, 255, 255, 0.08);
+  --color-sidebar-text: #64748b;
+  --color-sidebar-text-active: #f1f5f9;
+  --color-sidebar-accent: #60a5fa;
+  --color-sidebar-border: rgba(255, 255, 255, 0.04);
+
+  --color-header-bg: rgba(14, 21, 37, 0.88);
+  --color-header-border: #1e293b;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 24px -4px rgba(0, 0, 0, 0.4), 0 4px 8px -4px rgba(0, 0, 0, 0.25);
+  --shadow-xl: 0 20px 48px -8px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px -1px rgba(0, 0, 0, 0.15);
+  --shadow-card-hover: 0 4px 16px -3px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 12px 32px -4px rgba(0, 0, 0, 0.5);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+  --toast-bg: #1e293b;
+  --toast-color: #f1f5f9;
+
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
+  --gradient-surface: linear-gradient(180deg, #0e1525 0%, #0a0f1c 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(19,27,46,0.9) 0%, rgba(19,27,46,0.7) 100%);
+  --gradient-hero-light: linear-gradient(135deg, rgba(37,99,235,0.08) 0%, rgba(59,130,246,0.04) 100%);
+
+  --chart-grid: #1e293b;
+  --chart-text: #64748b;
+}
+
+/* ========================================
+   THEME — 지원일 (Jiwon-1) LEGACY
+   Classic enterprise (close to old theme)
+   ======================================== */
+
+.theme-jiwon-1 {
+  --color-app-bg: #f8fafc;
+  --color-shell-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-nested: #f8fafc;
+  --color-surface-interactive: #f1f5f9;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-selected: #eff6ff;
+  --color-surface-glass: rgba(255, 255, 255, 0.8);
+
+  --color-border-base: #e2e8f0;
+  --color-border-soft: #f1f5f9;
+  --color-border-active: #93c5fd;
+  --color-border-card: #e2e8f0;
+
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94a3b8;
+  --color-text-muted: #cbd5e1;
+  --color-text-inverse: #ffffff;
+
+  --color-icon-default: #64748b;
+  --color-icon-muted: #94a3b8;
+  --color-icon-active: #1E3A8A;
+
+  --color-primary: #1E3A8A;
+  --color-primary-hover: #1e40af;
+  --color-primary-active: #1e3a8a;
+  --color-primary-light: #eff6ff;
+  --color-primary-subtle: #dbeafe;
+  --color-primary-ring: rgba(30, 58, 138, 0.25);
+
+  --color-accent: #F97316;
+  --color-accent-light: #fff7ed;
+
+  --color-success: #059669;
+  --color-success-light: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-light: #fffbeb;
+  --color-error: #dc2626;
+  --color-error-light: #fef2f2;
+  --color-info: #0284c7;
+  --color-info-light: #f0f9ff;
+
+  --color-sidebar-bg: #0f172a;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --color-sidebar-active: rgba(255, 255, 255, 0.1);
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-accent: #F97316;
+  --color-sidebar-border: rgba(255, 255, 255, 0.06);
+
+  --color-header-bg: rgba(255, 255, 255, 0.8);
+  --color-header-border: #e2e8f0;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.03);
+  --shadow-xl: 0 20px 48px -8px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 12px 32px -4px rgba(0, 0, 0, 0.12);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  --toast-bg: #fff;
+  --toast-color: #333;
+
+  --gradient-primary: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+  --gradient-surface: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  --gradient-hero-light: linear-gradient(135deg, rgba(219,234,254,0.2) 0%, rgba(191,219,254,0.1) 100%);
+
+  --chart-grid: #f1f5f9;
+  --chart-text: #94a3b8;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+body {
+  @apply antialiased;
+  background: var(--color-app-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Korean text optimization */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-base); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-tertiary); }
+
+.scrollbar-thin::-webkit-scrollbar { width: 3px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-icon-muted); border-radius: 10px; }
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes count-up {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 6px var(--color-primary-ring); }
+  50% { box-shadow: 0 0 14px var(--color-primary-ring); }
+}
+@keyframes skeleton-pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.35; }
+  100% { opacity: 0.6; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.4s var(--ease-out-expo) both; }
+.animate-fade-in { animation: fadeIn 0.3s ease-out both; }
+.animate-slide-in-right { animation: slideInRight 0.35s var(--ease-out-expo) both; }
+.animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+.animate-count-up { animation: count-up 0.4s var(--ease-out-expo) both; }
+.animate-glow { animation: glow 3s ease-in-out infinite; }
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
+.stagger-6 { animation-delay: 300ms; }
+
+/* ========================================
+   CARD / SURFACE UTILITIES
+   ======================================== */
+
+.card-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-xl);
+}
+
+.card-hover {
+  transition: transform var(--duration-normal) var(--ease-out-expo),
+              box-shadow var(--duration-normal) var(--ease-out-expo),
+              border-color var(--duration-normal) ease;
+}
+.card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border-active);
+}
+
+.page-enter {
+  animation: fadeInUp 0.35s var(--ease-out-expo);
+}
+
+/* Glass — use sparingly on hero/login surfaces only */
+.glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+.glass-surface {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-border-soft);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Text gradient */
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Table row hover */
+.table-row-hover tr {
+  transition: background-color var(--duration-fast) ease;
+}
+.table-row-hover tr:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* Number typography */
+.font-numeric {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ========================================
+   SIGNATURE LIGHT ARC — Jiwon-2 identity
+   Subtle luminous refraction on hero surfaces
+   ======================================== */
+
+.light-arc::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, rgba(147, 197, 253, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.light-arc-subtle::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -15%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(ellipse at center, rgba(191, 219, 254, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Focus ring utility */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary-ring);
+}
+
+/* ========================================
+   OVERRIDE: Remove old dark: prefix reliance
+   ======================================== */
+
+.theme-jiwon-3 .dark\:bg-gray-900 { background-color: var(--color-surface); }
+.theme-jiwon-3 .dark\:bg-gray-800 { background-color: var(--color-surface-elevated); }
+.theme-jiwon-3 .dark\:text-white { color: var(--color-text-primary); }
+.theme-jiwon-3 .dark\:text-gray-100 { color: var(--color-text-primary); }
+.theme-jiwon-3 .dark\:text-gray-200 { color: var(--color-text-secondary); }
+.theme-jiwon-3 .dark\:text-gray-300 { color: var(--color-text-secondary); }
+.theme-jiwon-3 .dark\:text-gray-400 { color: var(--color-text-tertiary); }
+.theme-jiwon-3 .dark\:text-gray-500 { color: var(--color-text-muted); }
+.theme-jiwon-3 .dark\:border-gray-700 { border-color: var(--color-border-base); }
+.theme-jiwon-3 .dark\:border-gray-800 { border-color: var(--color-border-soft); }
+
+/* ========================================
+   MOBILE RESPONSIVE UTILITIES
+   ======================================== */
+
+/* Safe area for bottom nav */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 모바일 터치 최적화 */
+@media (max-width: 1023px) {
+  /* 터치 타겟 크기 최소 44px */
+  button, a, [role="button"] {
+    min-height: 36px;
+  }
+
+  /* 테이블 수평 스크롤 */
+  .mobile-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -12px;
+    padding: 0 12px;
+  }
+
+  /* 모바일 카드 스타일 */
+  .mobile-card {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-base);
+    margin-bottom: 8px;
+  }
+
+  /* 스크롤바 숨김 (모바일) */
+  .scrollbar-thin::-webkit-scrollbar { width: 0; }
+}
+
+/* 모바일 리스트 아이템 (테이블 대체) */
+.mobile-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-base);
+  transition: all 0.15s;
+}
+
+.mobile-list-item:active {
+  transform: scale(0.98);
+  background: var(--color-surface-hover);
+}
+
+.mobile-list-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-list-item-label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.mobile-list-item-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* PWA 스플래시 */
+@media (display-mode: standalone) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* 모바일에서 카드 그리드 간격 축소 */
+@media (max-width: 640px) {
+  .gap-4 { gap: 8px; }
+  .gap-5 { gap: 10px; }
+  .gap-6 { gap: 12px; }
+}
